@@ -1,0 +1,282 @@
+[
+    {
+        "index": 0,
+        "method": "fixed_12",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 12
+    },
+    {
+        "index": 1,
+        "method": "fixed_32",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 32,
+        "maxWidth": 32
+    },
+    {
+        "index": 2,
+        "method": "fixed_128",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 128,
+        "maxWidth": 128
+    },
+    {
+        "index": 3,
+        "method": "fixed_512",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 512,
+        "maxWidth": 512
+    },
+    {
+        "index": 4,
+        "method": "scheduled",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "expansionEpochs": [
+            2500,
+            5000,
+            7500
+        ]
+    },
+    {
+        "index": 5,
+        "method": "adaptive",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "targetValAccuracy": 0.95,
+        "patienceEpochs": 500,
+        "minImprovement": 0.005,
+        "warmupEpochs": 500,
+        "cooldownEpochs": 500
+    },
+    {
+        "index": 6,
+        "method": "fixed_12",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 12
+    },
+    {
+        "index": 7,
+        "method": "fixed_32",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 32,
+        "maxWidth": 32
+    },
+    {
+        "index": 8,
+        "method": "fixed_128",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 128,
+        "maxWidth": 128
+    },
+    {
+        "index": 9,
+        "method": "fixed_512",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 512,
+        "maxWidth": 512
+    },
+    {
+        "index": 10,
+        "method": "scheduled",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "expansionEpochs": [
+            2500,
+            5000,
+            7500
+        ]
+    },
+    {
+        "index": 11,
+        "method": "adaptive",
+        "weightDecay": 0.04373448295773111,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "targetValAccuracy": 0.95,
+        "patienceEpochs": 500,
+        "minImprovement": 0.005,
+        "warmupEpochs": 500,
+        "cooldownEpochs": 500
+    },
+    {
+        "index": 12,
+        "method": "fixed_12",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 12
+    },
+    {
+        "index": 13,
+        "method": "fixed_32",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 32,
+        "maxWidth": 32
+    },
+    {
+        "index": 14,
+        "method": "fixed_128",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 128,
+        "maxWidth": 128
+    },
+    {
+        "index": 15,
+        "method": "fixed_512",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 512,
+        "maxWidth": 512
+    },
+    {
+        "index": 16,
+        "method": "scheduled",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "expansionEpochs": [
+            2500,
+            5000,
+            7500
+        ]
+    },
+    {
+        "index": 17,
+        "method": "adaptive",
+        "weightDecay": 0.2,
+        "labelNoise": 15,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "targetValAccuracy": 0.95,
+        "patienceEpochs": 500,
+        "minImprovement": 0.005,
+        "warmupEpochs": 500,
+        "cooldownEpochs": 500
+    },
+    {
+        "index": 18,
+        "method": "fixed_12",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 12
+    },
+    {
+        "index": 19,
+        "method": "fixed_32",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 32,
+        "maxWidth": 32
+    },
+    {
+        "index": 20,
+        "method": "fixed_128",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 128,
+        "maxWidth": 128
+    },
+    {
+        "index": 21,
+        "method": "fixed_512",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 512,
+        "maxWidth": 512
+    },
+    {
+        "index": 22,
+        "method": "scheduled",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "expansionEpochs": [
+            2500,
+            5000,
+            7500
+        ]
+    },
+    {
+        "index": 23,
+        "method": "adaptive",
+        "weightDecay": 0.2,
+        "labelNoise": 25,
+        "initialWidth": 12,
+        "maxWidth": 512,
+        "expansionWidths": [
+            12,
+            32,
+            128,
+            512
+        ],
+        "targetValAccuracy": 0.95,
+        "patienceEpochs": 500,
+        "minImprovement": 0.005,
+        "warmupEpochs": 500,
+        "cooldownEpochs": 500
+    }
+]
