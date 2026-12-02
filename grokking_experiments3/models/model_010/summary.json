@@ -1,0 +1,241 @@
+{
+    "index": 10,
+    "method": "scheduled",
+    "weightDecay": 0.04373448295773111,
+    "labelNoise": 25,
+    "initialWidth": 12,
+    "maxWidth": 512,
+    "expansionWidths": [
+        12,
+        32,
+        128,
+        512
+    ],
+    "expansionEpochs": [
+        2500,
+        5000,
+        7500
+    ],
+    "epochs": 10000,
+    "modelSeeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ],
+    "numSeeds": 5,
+    "grokkingCount": 0,
+    "grokkingRate": 0.0,
+    "generalizationCount": 0,
+    "generalizationRate": 0.0,
+    "valGeneralizationCount": 0,
+    "valGeneralizationRate": 0.0,
+    "finalGeneralizationCount": 0,
+    "finalGeneralizationRate": 0.0,
+    "trainThreshold": 0.99,
+    "testThreshold": 0.75,
+    "generalizationThreshold": 0.95,
+    "elapsedSecondsTotal": 521.3106520175934,
+    "expansionEventsBySeed": {
+        "42": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 8.58306884765625e-06,
+                "validationAccuracy": 0.01276595744680851,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 5.340576171875e-05,
+                "validationAccuracy": 0.05851063829787234,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.4332275390625e-05,
+                "validationAccuracy": 0.07446808510638298,
+                "validationImprovement": null
+            }
+        ],
+        "43": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 1.1444091796875e-05,
+                "validationAccuracy": 0.009574468085106383,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 3.4332275390625e-05,
+                "validationAccuracy": 0.007446808510638298,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.0517578125e-05,
+                "validationAccuracy": 0.007446808510638298,
+                "validationImprovement": null
+            }
+        ],
+        "44": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 9.5367431640625e-06,
+                "validationAccuracy": 0.00425531914893617,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 4.00543212890625e-05,
+                "validationAccuracy": 0.035106382978723406,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 4.57763671875e-05,
+                "validationAccuracy": 0.03297872340425532,
+                "validationImprovement": null
+            }
+        ],
+        "45": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 1.1444091796875e-05,
+                "validationAccuracy": 0.045744680851063826,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 4.1961669921875e-05,
+                "validationAccuracy": 0.03297872340425532,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 6.866455078125e-05,
+                "validationAccuracy": 0.02553191489361702,
+                "validationImprovement": null
+            }
+        ],
+        "46": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 1.1444091796875e-05,
+                "validationAccuracy": 0.010638297872340425,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 4.00543212890625e-05,
+                "validationAccuracy": 0.0031914893617021275,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.0517578125e-05,
+                "validationAccuracy": 0.010638297872340425,
+                "validationImprovement": null
+            }
+        ]
+    },
+    "finalTrainLossCount": 5,
+    "finalTrainLossMean": 0.5028415616163245,
+    "finalTrainLossStd": 0.8561035529691189,
+    "finalCleanTrainLossCount": 5,
+    "finalCleanTrainLossMean": 8.039025581974808,
+    "finalCleanTrainLossStd": 3.0451549014241084,
+    "finalValLossCount": 5,
+    "finalValLossMean": 17.466166394822142,
+    "finalValLossStd": 9.772614626520573,
+    "finalTestLossCount": 5,
+    "finalTestLossMean": 17.286726011973265,
+    "finalTestLossStd": 9.542107267691119,
+    "finalTrainAccuracyCount": 5,
+    "finalTrainAccuracyMean": 0.8712843224092117,
+    "finalTrainAccuracyStd": 0.21648372960401285,
+    "finalCleanTrainAccuracyCount": 5,
+    "finalCleanTrainAccuracyMean": 0.651939769707706,
+    "finalCleanTrainAccuracyStd": 0.16367578072367717,
+    "finalValAccuracyCount": 5,
+    "finalValAccuracyMean": 0.036808510638297876,
+    "finalValAccuracyStd": 0.05257945764487365,
+    "finalTestAccuracyCount": 5,
+    "finalTestAccuracyMean": 0.033356940509915015,
+    "finalTestAccuracyStd": 0.04298683088977917,
+    "finalWidthCount": 5,
+    "finalWidthMean": 512.0,
+    "finalWidthStd": 0.0,
+    "finalParametersCount": 5,
+    "finalParametersMean": 3247713.0,
+    "finalParametersStd": 0.0,
+    "expansionCountCount": 5,
+    "expansionCountMean": 3.0,
+    "expansionCountStd": 0.0,
+    "trainFlopsCount": 5,
+    "trainFlopsMean": 289817122500000.0,
+    "trainFlopsStd": 0.0,
+    "evaluationFlopsCount": 5,
+    "evaluationFlopsMean": 3220472851656.0,
+    "evaluationFlopsStd": 0.0,
+    "expansionCheckFlopsCount": 5,
+    "expansionCheckFlopsMean": 6856578080.0,
+    "expansionCheckFlopsStd": 0.0,
+    "totalFlopsCount": 5,
+    "totalFlopsMean": 293044451929736.0,
+    "totalFlopsStd": 0.0,
+    "trainFlopsToGeneralizationCount": 0,
+    "trainFlopsToGeneralizationMean": null,
+    "trainFlopsToGeneralizationStd": null,
+    "totalFlopsToGeneralizationCount": 0,
+    "totalFlopsToGeneralizationMean": null,
+    "totalFlopsToGeneralizationStd": null,
+    "elapsedSecondsCount": 5,
+    "elapsedSecondsMean": 104.26213040351868,
+    "elapsedSecondsStd": 0.10472391415754499,
+    "trainConvergenceEpochCount": 5,
+    "trainConvergenceEpochMean": 5080.0,
+    "trainConvergenceEpochStd": 27.386127875258307,
+    "testConvergenceEpochCount": 0,
+    "testConvergenceEpochMean": null,
+    "testConvergenceEpochStd": null,
+    "generalizationEpochCount": 0,
+    "generalizationEpochMean": null,
+    "generalizationEpochStd": null,
+    "valGeneralizationEpochCount": 0,
+    "valGeneralizationEpochMean": null,
+    "valGeneralizationEpochStd": null,
+    "grokkingDelayCount": 0,
+    "grokkingDelayMean": null,
+    "grokkingDelayStd": null
+}

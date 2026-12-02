@@ -1,0 +1,241 @@
+{
+    "index": 22,
+    "method": "scheduled",
+    "weightDecay": 0.2,
+    "labelNoise": 25,
+    "initialWidth": 12,
+    "maxWidth": 512,
+    "expansionWidths": [
+        12,
+        32,
+        128,
+        512
+    ],
+    "expansionEpochs": [
+        2500,
+        5000,
+        7500
+    ],
+    "epochs": 10000,
+    "modelSeeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ],
+    "numSeeds": 5,
+    "grokkingCount": 4,
+    "grokkingRate": 0.8,
+    "generalizationCount": 0,
+    "generalizationRate": 0.0,
+    "valGeneralizationCount": 0,
+    "valGeneralizationRate": 0.0,
+    "finalGeneralizationCount": 0,
+    "finalGeneralizationRate": 0.0,
+    "trainThreshold": 0.99,
+    "testThreshold": 0.75,
+    "generalizationThreshold": 0.95,
+    "elapsedSecondsTotal": 523.3629665374756,
+    "expansionEventsBySeed": {
+        "42": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 2.86102294921875e-06,
+                "validationAccuracy": 0.21063829787234042,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 9.5367431640625e-06,
+                "validationAccuracy": 0.41702127659574467,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.0517578125e-05,
+                "validationAccuracy": 0.5074468085106383,
+                "validationImprovement": null
+            }
+        ],
+        "43": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 3.814697265625e-06,
+                "validationAccuracy": 0.006382978723404255,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 9.5367431640625e-06,
+                "validationAccuracy": 0.526595744680851,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 2.47955322265625e-05,
+                "validationAccuracy": 0.4797872340425532,
+                "validationImprovement": null
+            }
+        ],
+        "44": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 2.86102294921875e-06,
+                "validationAccuracy": 0.4021276595744681,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 9.5367431640625e-06,
+                "validationAccuracy": 0.1723404255319149,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 2.6702880859375e-05,
+                "validationAccuracy": 0.37446808510638296,
+                "validationImprovement": null
+            }
+        ],
+        "45": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 2.86102294921875e-06,
+                "validationAccuracy": 0.42340425531914894,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 7.62939453125e-06,
+                "validationAccuracy": 0.6606382978723404,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.147125244140625e-05,
+                "validationAccuracy": 0.3776595744680851,
+                "validationImprovement": null
+            }
+        ],
+        "46": [
+            {
+                "epoch": 2500,
+                "fromWidth": 12,
+                "toWidth": 32,
+                "maxLogitDifference": 2.86102294921875e-06,
+                "validationAccuracy": 0.13085106382978723,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 5000,
+                "fromWidth": 32,
+                "toWidth": 128,
+                "maxLogitDifference": 1.1444091796875e-05,
+                "validationAccuracy": 0.43829787234042555,
+                "validationImprovement": null
+            },
+            {
+                "epoch": 7500,
+                "fromWidth": 128,
+                "toWidth": 512,
+                "maxLogitDifference": 3.0517578125e-05,
+                "validationAccuracy": 0.4765957446808511,
+                "validationImprovement": null
+            }
+        ]
+    },
+    "finalTrainLossCount": 5,
+    "finalTrainLossMean": 0.0010947269704060891,
+    "finalTrainLossStd": 0.0009065358660422039,
+    "finalCleanTrainLossCount": 5,
+    "finalCleanTrainLossMean": 2.6162283509679343,
+    "finalCleanTrainLossStd": 0.46454056778178787,
+    "finalValLossCount": 5,
+    "finalValLossMean": 0.778408323247382,
+    "finalValLossStd": 0.13576770240056046,
+    "finalTestLossCount": 5,
+    "finalTestLossMean": 0.7837877441060442,
+    "finalTestLossStd": 0.13258013199797433,
+    "finalTrainAccuracyCount": 5,
+    "finalTrainAccuracyMean": 1.0,
+    "finalTrainAccuracyStd": 0.0,
+    "finalCleanTrainAccuracyCount": 5,
+    "finalCleanTrainAccuracyMean": 0.750044286979628,
+    "finalCleanTrainAccuracyStd": 0.0,
+    "finalValAccuracyCount": 5,
+    "finalValAccuracyMean": 0.7697872340425531,
+    "finalValAccuracyStd": 0.04747232402370733,
+    "finalTestAccuracyCount": 5,
+    "finalTestAccuracyMean": 0.7777620396600566,
+    "finalTestAccuracyStd": 0.04691999839073773,
+    "finalWidthCount": 5,
+    "finalWidthMean": 512.0,
+    "finalWidthStd": 0.0,
+    "finalParametersCount": 5,
+    "finalParametersMean": 3247713.0,
+    "finalParametersStd": 0.0,
+    "expansionCountCount": 5,
+    "expansionCountMean": 3.0,
+    "expansionCountStd": 0.0,
+    "trainFlopsCount": 5,
+    "trainFlopsMean": 289817122500000.0,
+    "trainFlopsStd": 0.0,
+    "evaluationFlopsCount": 5,
+    "evaluationFlopsMean": 3220472851656.0,
+    "evaluationFlopsStd": 0.0,
+    "expansionCheckFlopsCount": 5,
+    "expansionCheckFlopsMean": 6856578080.0,
+    "expansionCheckFlopsStd": 0.0,
+    "totalFlopsCount": 5,
+    "totalFlopsMean": 293044451929736.0,
+    "totalFlopsStd": 0.0,
+    "trainFlopsToGeneralizationCount": 0,
+    "trainFlopsToGeneralizationMean": null,
+    "trainFlopsToGeneralizationStd": null,
+    "totalFlopsToGeneralizationCount": 0,
+    "totalFlopsToGeneralizationMean": null,
+    "totalFlopsToGeneralizationStd": null,
+    "elapsedSecondsCount": 5,
+    "elapsedSecondsMean": 104.67259330749512,
+    "elapsedSecondsStd": 0.23773824764863316,
+    "trainConvergenceEpochCount": 5,
+    "trainConvergenceEpochMean": 5050.0,
+    "trainConvergenceEpochStd": 0.0,
+    "testConvergenceEpochCount": 4,
+    "testConvergenceEpochMean": 9425.0,
+    "testConvergenceEpochStd": 451.84805705753195,
+    "generalizationEpochCount": 0,
+    "generalizationEpochMean": null,
+    "generalizationEpochStd": null,
+    "valGeneralizationEpochCount": 0,
+    "valGeneralizationEpochMean": null,
+    "valGeneralizationEpochStd": null,
+    "grokkingDelayCount": 4,
+    "grokkingDelayMean": 4375.0,
+    "grokkingDelayStd": 451.84805705753195
+}
