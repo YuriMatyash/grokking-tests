@@ -2,19 +2,24 @@
 
 Grokking is delayed generalization in neural networks. Training accuracy can reach a high level well before accuracy on held-out examples does. This research project studies how network width, weight decay, and training-label noise affect learning on modular addition. The experiments are motivated in part by Capacity Inversion, the possibility that narrower models can outperform wider ones. [Perceived Irreducibility](Perceived%20Irreducibility.pdf)
 
-The model receives two integers, $a$ and $b$, each between 0 and 96 inclusive, and predicts the remainder of their sum modulo 97. The dataset contains all 9,409 ordered input pairs. Both experiments use a 70%/30% train/test split and corrupt labels only in the training set.
+The model receives two integers, $a$ and $b$, each between 0 and 96 inclusive, and predicts the remainder of their sum modulo 97. The dataset contains all 9,409 ordered input pairs. Experiments 1 and 2 use a 70%/30% train/test split. Experiment 3 uses a separate validation set. All three experiments corrupt only training labels.
 
 ## Experiments Overview
 
-**Experiment 1 — Mapping the Grokking Landscape**  
-[**View Details**](#experiment-1)  
+**Experiment 1 — Mapping the Grokking Landscape**\
+[**View Details**](#experiment-1)
 
-A broad sweep varied network width, weight decay, and training-label noise on modular addition. It measured training behavior, generalization, and Grokking detection across 308 configurations. 
+A broad sweep varied network width, weight decay, and training-label noise on modular addition. It measured training behavior, generalization, and Grokking detection across 308 configurations.
 
-**Experiment 2 — Multi-Seed Grokking and Generalization Analysis**  
-[**View Details**](#experiment-2)  
+**Experiment 2 — Multi-Seed Grokking and Generalization Analysis**\
+[**View Details**](#experiment-2)
 
-A focused sweep repeated selected widths and weight-decay strengths across five model seeds per configuration. It tracked Grokking and a separate generalization criterion, and measured how outcomes varied across seeds. 
+A focused sweep repeated selected widths and weight-decay strengths across five model seeds per configuration. It tracked Grokking and a separate generalization criterion, and measured how outcomes varied across seeds.
+
+**Experiment 3 — Dynamic Network Expansion**\
+[**View Details**](#experiment-3)
+
+Compares fixed-width networks with scheduled expansion and adaptive expansion driven by clean validation accuracy. It measures how changing width during training affects generalization, convergence, and estimated computational cost.
 
 ## Repository Structure
 
@@ -22,6 +27,7 @@ A focused sweep repeated selected widths and weight-decay strengths across five 
 .
 ├── experiment1.ipynb                  # Broad hyperparameter sweep
 ├── experiment2.ipynb                  # Focused multi-seed sweep
+├── experiment3.ipynb                  # Fixed and expanding networks
 ├── environment.yml                   # Conda/Mamba environment export
 ├── requirements.txt                  # Python dependency export
 ├── Perceived Irreducibility.pdf      # Research presentation
@@ -35,25 +41,37 @@ A focused sweep repeated selected widths and weight-decay strengths across five 
 │       ├── history.csv                # Metrics by evaluated epoch
 │       ├── summary.json               # Configuration, metrics, detection fields
 │       └── learning_curves.png        # Full and zoomed accuracy and loss curves
-└── grokking_experiments2/
+├── grokking_experiments2/
+│   ├── configurations.json
+│   ├── datasets/
+│   ├── results.csv                    # One aggregated row per configuration
+│   ├── grokking_landscape.png
+│   └── models/model_XXX/
+│       ├── seeds/
+│       │   ├── seed_42/
+│       │   │   ├── model.pt
+│       │   │   ├── history.csv
+│       │   │   ├── summary.json
+│       │   │   └── learning_curves.png
+│       │   └── seed_43/ … seed_46/    # Same files for each seed
+│       ├── averaged_history.csv       # Mean and sample SD at each evaluated epoch
+│       ├── summary.json               # Aggregated metrics and detection counts
+│       └── learning_curves.png        # Across-seed learning curves
+└── grokking_experiments3/
     ├── configurations.json
-    ├── datasets/
+    ├── datasets/                      # Fixed train, validation, and test splits
     ├── results.csv                    # One aggregated row per configuration
     ├── grokking_landscape.png
+    ├── compute_matched_comparisons.csv # Matched pairs by seed
+    ├── compute_matched_summary.csv    # Aggregated paired differences
     └── models/model_XXX/
-        ├── seeds/
-        │   ├── seed_42/
-        │   │   ├── model.pt
-        │   │   ├── history.csv
-        │   │   ├── summary.json
-        │   │   └── learning_curves.png
-        │   └── seed_43/ … seed_46/    # Same files for each seed
-        ├── averaged_history.csv       # Mean and sample SD at each evaluated epoch
-        ├── summary.json               # Aggregated metrics and detection counts
+        ├── seeds/seed_42/ … seed_46/   # Weights, history, summary, and curves per seed
+        ├── averaged_history.csv       # Metrics aggregated by evaluation epoch
+        ├── summary.json               # Aggregate metrics and per-seed expansion events
         └── learning_curves.png        # Across-seed learning curves
 ```
 
-Experiment 2 stores individual runs under `seeds/` and aggregates the five runs in each parent model directory.
+Experiments 2 and 3 store individual runs under `seeds/` and aggregates the five runs in each parent model directory.
 
 ## Environment Setup
 
@@ -75,20 +93,20 @@ Install PyTorch for your operating system and hardware. On Linux x86-64, the CPU
 python -m pip install 'torch==2.10.0+cpu' --index-url https://download.pytorch.org/whl/cpu
 ```
 
-Verify the installation from the same environment, then launch JupyterLab and open the relevant notebook with that environment's Python kernel. [Experiment 1 notebook](experiment1.ipynb) · [Experiment 2 notebook](experiment2.ipynb)
+Verify the installation from the same environment, then launch JupyterLab and open the relevant notebook with that environment's Python kernel. [Experiment 1 notebook](experiment1.ipynb) · [Experiment 2 notebook](experiment2.ipynb) · [Experiment 3 notebook](experiment3.ipynb)
 
 ```bash
 python -c "import torch; print(torch.__version__); print('HIP:', torch.version.hip); print('GPU available:', torch.cuda.is_available())"
 jupyter lab
 ```
 
-ROCm uses PyTorch's `torch.cuda` API. Both notebooks select `cuda:0` when `torch.cuda.is_available()` is true and otherwise uses the CPU. For a fresh run, set `OUT_DIR` to a new path in the Hyper Parameters cell to preserve the committed outputs. Set `RUN_INDICES` to a list of configuration indices to run a subset. The default `None` selects the full grid.
+ROCm uses PyTorch's `torch.cuda` API. The notebooks select `cuda:0` when `torch.cuda.is_available()` is true and otherwise uses the CPU. For a fresh run, set `OUT_DIR` to a new path in the Hyper Parameters cell to preserve the committed outputs. Set `RUN_INDICES` to a list of configuration indices to run a subset. The default `None` selects the full grid.
 
 ## Shared Methods
 
 ### Dataset generation
 
-Each notebook randomly permutes the 9,409 pairs once, then takes the first 6,586 for training and the remaining 2,823 for testing. Every noise condition uses the same split. For a given noise percentage, the notebook rounds that fraction of the training-set size to the nearest integer and selects that many indices from a shared random ordering. It adds a pre-sampled offset from 1 to 96 modulo 97, so every selected label changes to an incorrect target. Higher noise levels include the corrupted examples from lower levels and reuse their replacement labels. The CSVs retain the original targets in `cleanLabel` for evaluation.
+In Experiments 1 and 2, each notebook randomly permutes the 9,409 pairs once, then takes the first 6,586 for training and the remaining 2,823 for testing. Every noise condition uses the same split. For a given noise percentage, the notebook rounds that fraction of the training-set size to the nearest integer and selects that many indices from a shared random ordering. It adds a pre-sampled offset from 1 to 96 modulo 97, so every selected label changes to an incorrect target. Higher noise levels include the corrupted examples from lower levels and reuse their replacement labels. The CSVs retain the original targets in `cleanLabel` for evaluation.
 
 ### Neural network architecture
 
@@ -110,7 +128,7 @@ The output contains one logit for each possible residue. The predicted class is 
 
 Each epoch shuffles the training examples and processes them in mini-batches. For each batch, the optimizer clears the gradients, the model computes logits in a forward pass, and cross-entropy compares the logits with the training labels at the chosen noise level. Backpropagation computes the gradients, and AdamW updates the parameters. Weight decay is decoupled from the loss gradient in AdamW. The sweep varies its strength while holding the learning rate at 0.001.
 
-At each scheduled evaluation, both notebooks measure performance over the full training and test sets. Every 1,000 epochs it saves a checkpoint with the model and optimizer states, epoch, configuration, history, and elapsed time. A matching checkpoint restores those values and resumes at the next epoch. Completed runs with matching saved settings are reused, and the resume checkpoint is removed after the final artifacts are saved.
+At each scheduled evaluation, the notebooks measure performance on the full training and test sets. Experiment 3 also evaluates its separate validation set. Each notebook saves a checkpoint every 1,000 epochs with the model and optimizer states, epoch, configuration, history, and elapsed time. A matching checkpoint restores those values and resumes at the next epoch. Completed runs with matching saved settings are reused, and the resume checkpoint is removed after the final artifacts are saved.
 
 ### Evaluation metrics
 
@@ -128,6 +146,8 @@ Each run records six metrics in `history.csv` at each evaluated epoch.
 Accuracy records whether the highest-scoring class is correct. Cross-entropy penalizes low probability assigned to the target class, so it can change even when the predicted class stays the same. Together they track changes in both classification and confidence over training.
 
 Each run’s `summary.json` stores the six last-evaluation values in fields with a `final` prefix, such as `finalCleanTrainAccuracy` and `finalTestLoss`. They also record the trainable parameter count (`parameters`) and accumulated elapsed wall-clock time for the run (`elapsedSeconds`), including periodic evaluation and checkpointing.
+
+<a name="experiment-1"></a>
 
 <a name="experiment-1"></a>
 
@@ -342,3 +362,72 @@ The following rows report the saved results for weight decay 0.2. [Aggregated re
 | 15% | 512 | 92.3% | 6.6 | 5/5 |
 | 25% | 12 | 97.2% | 1.3 | 5/5 |
 | 25% | 512 | 72.5% | 11.4 | 0/5 |
+
+<a name="experiment-3"></a>
+
+## Experiment 3 — Dynamic Network Expansion
+
+This experiment tests whether increasing network width during training can improve generalization, convergence, or estimated computational efficiency relative to fixed-width training. [Experiment 3 notebook](experiment3.ipynb)
+
+### Experimental methodology
+
+| Method | Description |
+| --- | --- |
+| Fixed d=12 | Trains at width 12 throughout. |
+| Fixed d=32 | Trains at width 32 throughout. |
+| Fixed d=128 | Trains at width 128 throughout. |
+| Fixed d=512 | Trains at width 512 throughout. |
+| Scheduled | Expands along 12 → 32 → 128 → 512 after epochs 2,500, 5,000, and 7,500. |
+| Adaptive | Starts at width 12 and advances along the same sequence when clean validation accuracy plateaus below 95%. |
+
+Before the final epoch, Adaptive checks for expansion at each evaluation. It advances one step if the best clean validation accuracy recorded since the last expansion is below 95% and that running best has improved by less than 0.5 percentage points over the preceding 500 epochs. The rule requires a 500-epoch initial warmup, a 500-epoch cooldown after each expansion, and an evaluation at or before the start of the comparison window.
+
+Expansion copies the learned weights and AdamW state into the wider model. The new connections that would otherwise change the existing output start at zero. The notebook verifies output equivalence within numerical tolerances on the clean validation set. Existing and newly introduced parameters continue training together.
+
+### Experiment 3 configuration
+
+| Setting | Value |
+| --- | --- |
+| Task | Modular addition modulo 97 |
+| Weight decay (approx.) | 0.043734, 0.2 |
+| Training-label noise | 15%, 25% |
+| Model seeds | 42, 43, 44, 45, 46 |
+| Epochs per run | 10,000 |
+| Optimizer | AdamW |
+| Learning rate | 0.001 |
+| Batch size | 512 |
+| Data split | 60% training, 10% validation, 30% test |
+| Evaluation | Epoch 1, every 50 epochs, and the final epoch |
+| Configurations | 24 |
+| Training runs | 120 |
+
+The split is fixed across methods and seeds. Only training labels are corrupted. Validation and test labels remain clean. The adaptive trigger uses the separate validation set alone. [Configuration grid](grokking_experiments3/configurations.json)
+
+### Metrics
+
+Experiment 3 retains the [original Grokking rule](#grokking-detection-methodology), which uses the noise-dependent test threshold, and Experiment 2’s separate 95% clean test generalization criterion. It also records clean validation accuracy and loss, the first evaluated epoch at or above 95% on validation, and whether test accuracy is still at or above 95% at the final epoch.
+
+Each run records the active width at each evaluation, the epoch and widths for each expansion, and the final width. The notebook estimates FLOPs from the width-dependent linear layers for training, evaluation, and expansion checks. These analytical counts support accuracy comparisons at equal epochs and approximately equal compute budgets. They exclude embeddings, activations, and optimizer operations.
+
+### Experiment 3 Results
+
+![Experiment 3 — Network Expansion Landscape](grokking_experiments3/grokking_landscape.png)
+
+The heatmap compares six methods on the horizontal axis and two weight-decay settings on the vertical axis. The left and right panels show 15% and 25% training-label noise. The nine metric rows show Grokking frequency and mean delay, 95% validation and test success rates, final 95% test success, mean epoch to 95% test accuracy, final clean test accuracy, final width, and total estimated compute. Timing averages include only qualifying seeds. Each cell shows the configuration index, followed by a seed count or the relevant aggregate. A dash marks an unavailable value or a metric with no qualifying seeds. [Aggregated results](grokking_experiments3/results.csv)
+
+### Observations
+
+- **Computational cost.** Both expansion methods had lower mean estimated compute than Fixed d=512 in all four conditions. Scheduled used about 293 TFLOPs, and Fixed d=512 used about 1,094 TFLOPs. The three smaller fixed widths used less than either expansion method.
+- **Grokking.** Scheduled and Adaptive had lower Grokking detection rates than Fixed d=512 in all four conditions.
+- **Validation and test generalization.** The 95% success counts agreed in 23 of 24 configurations. At 15% noise and WD ≈ 0.043734, Fixed d=512 reached 95% on validation in 5/5 runs and on test in 4/5.
+- **15% noise, WD = 0.2.** Mean final test accuracy was 98.2% for Fixed d=512, 96.3% for Scheduled, and 95.2% for Adaptive.
+- **15% noise, WD ≈ 0.043734.** Mean final test accuracy was 95.6% for Fixed d=512, 44.7% for Scheduled, and 58.4% for Adaptive.
+- **25% noise, WD = 0.2.** Mean final test accuracy was 89.4% for Fixed d=512, 77.8% for Scheduled, and 77.3% for Adaptive.
+- **25% noise, WD ≈ 0.043734.** Mean final test accuracy was 69.0% for Fixed d=512, 3.3% for Scheduled, and 11.5% for Adaptive.
+- **Overall final accuracy.** Fixed d=512 had the highest mean final clean test accuracy in each of the four tested noise and weight-decay conditions.
+- **Equal-compute comparison.** At 15% noise and WD ≈ 0.043734, Scheduled led Fixed d=512 by about 22.6 percentage points at approximately matched estimated compute and trailed it by 50.9 points at 10,000 epochs.
+- **Adaptive final width.** At 15% noise and WD = 0.2, seed 42 stayed at d=12 and the other four seeds reached d=512.
+
+### Comparisons with fixed-width networks
+
+Each expanding run is paired with a fixed-width run at its actual final width, using the same seed, label noise, and weight decay. Adaptive runs can therefore pair with different baselines within a configuration. Equal-epoch accuracy is measured at epoch 10,000. The compute comparison takes the smaller of the two total estimated FLOP budgets and uses each run’s latest evaluation within that budget. [Per-seed comparisons](grokking_experiments3/compute_matched_comparisons.csv) · [Comparison summary](grokking_experiments3/compute_matched_summary.csv)
