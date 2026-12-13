@@ -199,6 +199,40 @@ Model #204 (0% label noise, width 64, weight decay approximately 0.00956) illust
 
 ![Learning curves for Experiment 1 model 204](grokking_experiments1/models/model_204/learning_curves.png)
 
+
+### Network Capacity vs. Generalization
+
+To investigate the relationship between network capacity, noise memorization, and generalization, we analyzed the final accuracy of all 308 configurations from Experiment 1.
+
+We generated **28 graphs**, covering every combination of 4 training-label noise levels (0%, 5%, 15%, 25%) and 7 weight-decay values.
+
+Each graph compares three accuracy metrics across network widths:
+
+- **Noisy Train Accuracy:** Accuracy against the potentially corrupted training labels, showing how well the model fits the training data, including noise.
+- **Clean Train Accuracy:** Accuracy against the original, uncorrupted training labels, showing how well the model learns the underlying mathematical rule.
+- **Test Accuracy:** Accuracy on unseen examples, measuring the model's ability to generalize.
+
+A reference line at `100% - label noise` represents the expected noisy-training accuracy of a model that perfectly predicts the original labels without memorizing corrupted targets.
+
+#### Complete Results — All 28 Combinations
+
+![Network Capacity vs. Generalization — All Configurations](grokking_experiments1/capacity_vs_generalization/all_combinations.png)
+
+[**View all 28 individual graphs**](grokking_experiments1/capacity_vs_generalization/) | [**View full-size overview**](grokking_experiments1/capacity_vs_generalization/all_combinations.png)
+
+#### Research Motivation
+
+The goal of this analysis is to investigate whether the relationship between network width and generalization is non-monotonic.
+
+One possible explanation is that smaller networks may learn the underlying mathematical rule without fully memorizing noisy labels, while intermediate-width networks may begin fitting the noise and exhibit reduced generalization. Sufficiently wide networks may be capable of both memorizing noisy labels and learning the underlying rule.
+
+Comparing the three accuracy curves allows us to examine whether changes in generalization coincide with changes in noise memorization.
+
+These observations are exploratory rather than evidence of a causal mechanism. Experiment 1 uses a single model seed per configuration.
+
+**Data source:** [Experiment 1 Results](grokking_experiments1/results.csv)
+
+
 ### Models That Exhibited Grokking
 
 Total models: 48
